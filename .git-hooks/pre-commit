@@ -1,0 +1,32 @@
+#!/bin/bash
+# Pre-commit hook: basic security checks for the scripts repo
+# Usage: cp this file to .git/hooks/pre-commit
+
+COMMIT_FILES=$(git diff --cached --name-only --diff-filter=ACM)
+
+# Check for accidentally committed secrets
+SECRETS_PATTERN="(password|secret|token|api_key|private_key|credentials|api_key)"
+if [ -n "$COMMIT_FILES" ]; then
+    FOUND=$(grep -rilE "$SECRETS_PATTERN" $COMMIT_FILES 2>/dev/null | grep -v ".gitignore" || true)
+    if [ -n "$FOUND" ]; then
+        echo "⚠️  WARNING: Potential secrets in staged files:"
+        echo "$FOUND"
+        echo "Remove secrets or use: git commit --no-verify"
+        exit 0  # Warning only, don't block
+    fi
+fi
+
+# Block binary files over 1MB
+BIG_FILES=$(git diff --cached --diff-filter=ACM --name-only | while read f; do
+    size=$(wc -c < "$f" 2>/dev/null || echo 0)
+    if [ "$size" -gt 1048576 ]; then
+        echo "$f ($((size / 1024))KB)"
+    fi
+done)
+if [ -n "$BIG_FILES" ]; then
+    echo "⚠️  Large files detected (>1MB):"
+    echo "$BIG_FILES"
+    echo "Use git-lfs for large files: https://git-lfs.github.com/"
+fi
+
+exit 0

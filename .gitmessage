@@ -1,0 +1,12 @@
+# <type>(<scope>): <subject>
+# |<----  using a maximum of 50 chars ---->|
+#
+# Explanation:
+# <type>: feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert
+# <scope>: server|backup|monitoring|network|system|config|docs
+#
+# Examples:
+# feat(server): add automated log rotation
+# fix(monitoring): correct CPU threshold in health check
+# docs(conventions): update commit message guide
+# chore(deps): update python dependencies

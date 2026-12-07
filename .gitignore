@@ -1,0 +1,119 @@
+# ============================================
+# Zombie Server — .gitignore
+# Server automation scripts for Raspberry Pi 4 / Debian 13
+# ============================================
+
+# --- Secrets & Credentials (ALWAYS LOCAL) ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.pub  # public keys can be included, but private keys NEVER
+passwords.*
+secrets.*
+credentials.*
+htpasswd
+*.htpasswd
+
+# --- Logs ---
+*.log
+*.log.*
+/var/log/
+journal/
+syslog*
+dmesg*
+auth.log*
+kern.log*
+
+# --- Cache & Temp ---
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+.tmp/
+*.tmp
+~*
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- Python ---
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+*.egg
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Node ---
+node_modules/
+.npm/
+yarn.lock
+package-lock.json
+
+# --- Compiled / Binary ---
+*.o
+*.so
+*.a
+*.dylib
+*.exe
+
+# --- Large Files ---
+*.iso
+*.tar.gz
+*.zip
+*.7z
+*.rar
+*.tar.bz2
+
+# --- Database ---
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.bak
+
+# --- System State (exported, not live) ---
+backups/
+*.snapshot
+*.archive
+state/
+
+# --- IDE ---
+.idea/
+.vscode/
+*.sublime-*
+.project
+.settings/
+.classpath
+
+# --- Home Assistant (if applicable) ---
+.config/.storage/
+*.cdb
+home-assistant.log
+
+# --- Docker ---
+.docker/
+*.tar
+docker-compose.override.yml
+
+# --- Monitoring Data ---
+prometheus/
+grafana/dashboards/
+*.png  # generated chart images
+
+# --- AI / ML ---
+.checkpoints/
+wandb/
+*.pth
+*.pt
+*.onnx
