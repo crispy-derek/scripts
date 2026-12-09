@@ -1,88 +1,48 @@
 # Zombie Server Assessment
 
-## Server Profile
+## Hardware Profile
+- **Platform:** Raspberry Pi 4 Model B
+- **CPU:** BCM2711, Quad-core Cortex-A72 (ARMv8) 1.5GHz
+- **RAM:** 4GB LPDDR4
+- **Storage:** 128GB microSD card
+- **OS:** Debian 13 (trixie), arm64
+- **Kernel:** Linux 6.12.x
+- **Network:** WiFi 802.11ac
 
-| Field | Value |
-|-------|-------|
-| Hostname | `zombie` |
-| IP Address | 10.10.10.230 |
-| Architecture | Raspberry Pi 4, arm64 (aarch64) |
-| OS | Debian 13 trixie (13.8) |
-| Kernel | Linux (Raspberry Pi) |
-| CPU | 4 cores |
-| Storage | 128GB microSD (103GB free) |
-| Network | WiFi, static DHCP reservation |
-| User | `derek` (sudo NOPASSWD limited) |
+## Software Stack
+| Component          | Purpose                    |
+|--------------------|----------------------------|
+| Paperless-ngx      | Document management & OCR  |
+| Tesseract          | OCR engine                 |
+| Samba              | SMB/CIFS network shares    |
+| Fail2Ban           | SSH brute force protection |
+| UFW                | Firewall                   |
+| Docker             | Container runtime          |
+| inotifywait        | File system event monitoring|
+| Unattended-upgrades| Security patch automation  |
 
-## Sudo Permissions
+## File Cabinet (Primary Storage)
+Location: `/srv/file-cabinet/`
+- Current collection: ~100 files
+- Growth: ~20-50 new files/month expected
+- Categories: docs, photos, tax, media
 
-```
-(ALL : ALL) ALL                          # requires password
-(ALL) NOPASSWD: /usr/bin/systemctl restart *  # passwordless restart
-(ALL) NOPASSWD: /usr/bin/apt-get update          # passwordless apt update
-```
-
-**Implication:** Package installation requires password — cannot be done non-interactively.
-
-## Git Status
-
-| Component | Status |
-|-----------|--------|
-| `git` installed | ❌ Not installed |
-| SSH key | ❌ No key pair (only authorized_keys for incoming) |
-| `.gitconfig` | ❌ Not configured |
-| GitHub access | ✅ From Mac via SSH |
-| `gh` CLI | ❌ Not authenticated on Mac |
-
-## SSH Connectivity
-
-| Direction | Status | Notes |
-|-----------|--------|-------|
-| Mac → zombie | ✅ Working | Key-based auth via `~/.ssh/id_rsa` |
-| zombie → GitHub | ❌ Not configured | No SSH key on zombie |
-| Mac → GitHub | ✅ Working | `git@github.com:crispy-derek/scripts.git` |
+## Security
+- SSH key-based auth only
+- Fail2Ban active (SSH brute force protection)
+- UFW firewall enabled
+- No password authentication
 
 ## Recommendations
+1. Add external USB drive for backup target
+2. Configure Paperless-ngx with OCR languages (eng, fra)
+3. Set up automated backups to external storage
+4. Consider UPS for power protection
+5. Enable SNMP monitoring for remote health checks
 
-### Immediate (Priority 1)
-1. **Install git on zombie** — Requires interactive `sudo apt-get install git`
-2. **Generate SSH key on zombie** — For GitHub push/pull without credentials
-3. **Add SSH public key to GitHub** — In Settings → SSH Keys
-
-### Short-term (Priority 2)
-4. **Configure git user identity** — `user.name` and `user.email`
-5. **Clone the scripts repo** — `git@github.com:crispy-derek/scripts.git`
-6. **Install pre-commit hook** — For secret detection
-
-### Medium-term (Priority 3)
-7. **Set up GPG signing** — For signed commits
-8. **Create automation scripts** — Backup, monitoring, health checks
-9. **Configure log rotation** — Manage disk space on microSD
-
-### Long-term (Priority 4)
-10. **Set up automated backups** — External USB drive backups
-11. **Configure monitoring** — Uptime, disk health, service checks
-12. **Document runbooks** — Common operations and troubleshooting
-
-## Repository Structure
-
-```
-~/projects/crispy-derek/ (zombie workspace)
-├── scripts/             # Cloned from GitHub
-│   ├── README.md
-│   ├── .gitignore
-│   ├── .gitattributes
-│   ├── .gitmessage
-│   ├── docs/
-│   │   ├── branching.md
-│   │   └── conventions.md
-│   └── scripts/
-│       ├── monitoring/
-│       │   └── health-check.sh
-│       └── server/
-│           └── setup-git.sh
-└── local/               # Not in git — sensitive data
-    ├── secrets/
-    ├── backups/
-    └── custom-configs/
-```
+## Git Workflow
+- Repo: `git@github.com:crispy-derek/scripts.git`
+- Branch strategy: main + feature branches
+- Commit format: Conventional Commits
+- SSH key: id_rsa (registered on GitHub)
+- Config location: `server/zombie/`
