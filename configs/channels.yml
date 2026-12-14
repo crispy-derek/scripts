@@ -1,0 +1,38 @@
+# Receipt Printer Distribution Channel
+# zombie RPi4 — Epson TM-m30 (58mm receipt printer)
+
+channels:
+  receipt:
+    enabled: true
+    name: "Epson TM-m30 Receipt Printer"
+    type: printer
+    backend: cups
+    queue: RECEIPT
+    device:
+      uri: "usb://EPSON/TM-m30?serial=583657360161240000"
+      bus: 1
+      device: 3
+      usb_id: "04b8:0e20"
+    paper:
+      width_mm: 58
+      height_mm: auto
+      type: thermal
+    driver:
+      type: raw
+      description: "Local Raw Printer"
+      note: "ESC/POS commands sent directly"
+    format:
+      charset: UTF-8
+      line_length: 32  # 58mm @ ~20 chars/inch
+      line_spacing: 2  # 1/6 inch
+      bold: true
+      align: center
+    permissions:
+      group: lpadmin
+      user: derek
+    logging:
+      enabled: true
+      path: /var/log/cups/error_log
+    alert:
+      on_error: true
+      on_offline: true
